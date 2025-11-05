@@ -8,26 +8,22 @@ function App() {
   ]);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [result, setResult] = useState("");
+  const [meaning, setMeaning] = useState("");
 
   const handleSearch = () => {
-    let found = false;
+    let foundMeaning = "";
 
     for (let i = 0; i < dictionary.length; i++) {
       if (dictionary[i].word.toLowerCase() === searchTerm.toLowerCase()) {
-        setResult(
-          <>
-            <h3>Definition:</h3>
-            <p>{dictionary[i].meaning}</p>
-          </>
-        );
-        found = true;
+        foundMeaning = dictionary[i].meaning;
         break;
       }
     }
 
-    if (!found) {
-      setResult("Word not found in the dictionary.");
+    if (foundMeaning === "") {
+      setMeaning("Word not found in the dictionary.");
+    } else {
+      setMeaning(foundMeaning);
     }
   };
 
@@ -44,7 +40,8 @@ function App() {
       <button onClick={handleSearch}>Search</button>
 
       <div>
-        {result}
+        <h3>Definition:</h3>
+        <p>{meaning}</p>
       </div>
     </div>
   );
